@@ -1,27 +1,41 @@
 #include <stdio.h>
 
 //Stores what the user is allowed to see
-int VisibleScreen [14][18];
+int visibleScreen [14][18];
 //Stores information about the board and where bombs are
-int InfortmationScreen [14][18];
+int informationScreen [14][18];
+
+
 
 //Prints the VisibleScreen
 void PrintVisibleScreen() {
 
 }
 
-int PrintMenu () {
-    int gameMode = 0;
-    printf("Welcome to minesweeper!\n");
-    printf("This is a simple minesweeper game where you input coordinates on a grid, and if its to digg or place a flag.\n");
-    printf("You win by either finding all bombs or by placing flags on all bombs.\n\n");
-    printf("Input a number of bombs to start game: ");
-    scanf("%d", &gameMode);
-    return gameMode;
+
+int PrintMainMenu() {
+    int ammountOfBombs;
+    printf("Welcome to minesweeper!\nThis is the classical game of minesweeper where you find and clear bombs.\n\nInput the desired about of bombs (recommended between 30 and 60): ");
+    scanf("%d", &ammountOfBombs);
+    return ammountOfBombs;
 }
 
-void main() {
-    int ammountOfBombs = 0;
-    int correctFlagsPlaced = 0;
-    ammountOfBombs = PrintMenu();
+
+int main(void) {
+    int ammountOfBombs;
+
+//Fills visibleScreen with 0 for portability reasons
+    {
+        for (int y = 0; y < 15; y++) {
+            for (int x = 0; x < 19; x++) {
+                visibleScreen[y][x] = 0;
+            }
+        }
+    }
+
+    ammountOfBombs = PrintMainMenu();
+
+    printf("Ammount of bombs:%d", ammountOfBombs);
+
+    return 0;
 }
